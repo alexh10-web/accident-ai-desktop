@@ -1,0 +1,76 @@
+.lab-tools{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.lab-tools label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card)}.lab-tools input{accent-color:var(--green)}#island{position:sticky;top:88px;z-index:4;width:max-content;max-width:100%;margin:12px auto;padding:10px 20px;border-radius:999px;background:#141a22;color:white;font-size:13px;box-shadow:0 6px 24px #0003;transition:padding .3s}#island.busy{padding-inline:32px}.scene-card,.analytics-card{margin:18px 0}.scene{height:300px;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(#9ed6fa,#e7f6fc 55%,#a7c7a2);perspective:700px;isolation:isolate}.scene.night{background:linear-gradient(#101a38,#354c69 60%,#354d43)}.scene-world{position:absolute;width:420px;height:420px;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(55deg) rotateZ(var(--angle,-18deg));transform-style:preserve-3d;transition:transform .45s;background:#76a879;border-radius:24px;box-shadow:0 18px 0 #496f4e}.night .scene-world{background:#385747}.scene-road{position:absolute;left:34%;width:32%;height:100%;background:#434b55;border-inline:5px solid #aeb9bd}.scene-road:after{content:'';position:absolute;left:49%;height:100%;border-left:3px dashed #fff9}.scene-crossroad{display:none;position:absolute;top:35%;width:100%;height:30%;background:#434b55;border-block:5px solid #aeb9bd}.has_junction .scene-crossroad{display:block}.scene-car{position:absolute;left:39%;top:65%;width:40px;height:72px;border-radius:12px;background:#e8eef7;box-shadow:0 5px 0 #64748b,0 8px 8px #0006;transform:translateZ(12px)}.scene-car:before{content:'';position:absolute;inset:12px 5px 30px;background:#52677f;border-radius:5px}.scene-car:after{content:'';position:absolute;inset:48px 6px 9px;background:#52677f;border-radius:4px}.scene-car.second{left:54%;top:15%;background:#e8a64d;transform:translateZ(12px) rotate(180deg)}.scene-signal,.scene-crossing,.scene-bump,.scene-building{display:none;position:absolute}.has_signal .scene-signal{display:block;left:69%;top:34%;width:14px;height:42px;border-radius:5px;background:linear-gradient(#e54d4d 0 30%,#272c33 30% 65%,#4caf70 65%);transform:translateZ(24px)}.has_crossing .scene-crossing{display:block;left:35%;top:48%;width:30%;height:25px;background:repeating-linear-gradient(90deg,#eee 0 8px,transparent 8px 15px)}.has_bump .scene-bump{display:block;left:35%;top:80%;width:30%;height:12px;background:repeating-linear-gradient(120deg,#eacb4b 0 10px,#242424 10px 20px)}.has_amenity .scene-building{display:block;left:8%;top:12%;width:75px;height:65px;background:#e4d8c6;box-shadow:12px 12px 0 #9c8b76;transform:translateZ(25px)}.scene-weather{position:absolute;inset:0;pointer-events:none;z-index:2}.wet .scene-weather{background:repeating-linear-gradient(calc(115deg + var(--wind)),transparent 0 22px,#e6f5ff88 23px 24px,transparent 25px 40px);opacity:var(--rain);animation:rain .45s linear infinite}.snow .scene-weather{background:radial-gradient(circle,#fff 1.5px,transparent 3px) 0 0/24px 31px;opacity:var(--rain);animation:rain 2s linear infinite}.fog:after{content:'';position:absolute;inset:0;background:#e1e9ed;opacity:var(--fog);pointer-events:none;z-index:3}@keyframes rain{to{background-position:24px 62px}}.scene-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.scene-controls button{padding:8px 14px}body[data-weather=rain] .ambient{background:linear-gradient(140deg,#7697b32b,transparent)}body[data-weather=snow] .ambient{background:radial-gradient(circle,#ffffffa0 1px,transparent 3px) 0 0/32px 38px}body[data-weather=fog] .ambient{background:#cbd5df44}body[data-weather=night] .ambient{background:#263c6829}.factor{display:grid;grid-template-columns:1fr auto;gap:6px;margin:12px 0;font-size:13px}.factor-track{grid-column:1/-1;background:#8883;height:6px;border-radius:6px;overflow:hidden}.factor-track i{display:block;height:100%;background:var(--green);border-radius:6px}.custom-controls{display:grid;gap:12px;margin:16px 0}.custom-controls label{display:flex;align-items:center;justify-content:space-between;gap:10px}.custom-controls input[type=range]{width:50%}body.custom-theme{background:var(--custom-bg);color:#182332;--card:#ffffffe6;--muted:#465363;--line:#0002;--green:#25374a}body.custom-theme.dark{background:color-mix(in srgb,var(--custom-bg),#10141c 85%);color:#f4f7ff;--card:#202b39ee;--muted:#b9c8d8;--line:#fff3;--green:#d2e3ff}body.custom-theme .card{border-radius:var(--custom-radius)}body.custom-theme #calculate,body.custom-theme .logo{background:var(--custom-accent);color:var(--custom-ink)}body.custom-theme input{accent-color:var(--custom-accent)}body.custom-theme .switchrow input:checked{background:var(--custom-accent)}@media(max-width:480px){.scene{height:230px}.scene-world{scale:.75}.scene-controls{font-size:12px}#island{top:78px}}@media(prefers-reduced-motion:reduce){.scene-weather{animation:none!important}.scene-world{transition:none!important}}
+/* Volumetric miniature road diorama */
+.scene{height:360px;perspective:850px;background:radial-gradient(ellipse at 50% 25%,#e7f7ff,#a6c4d6 75%)}
+.scene-world{transform:translate(-50%,-50%) rotateX(48deg) rotateZ(var(--angle,-18deg)) scale(.83);box-shadow:0 8px 0 #638c60,0 16px 0 #547b50,0 24px 0 #426342,15px 40px 35px #203b4655;background:repeating-linear-gradient(45deg,#7fae7a 0 24px,#83b17e 24px 48px)}
+.scene-road{background:linear-gradient(90deg,#363e46,#505962 48%,#434c55);box-shadow:0 2px 3px #0005}
+.scene-car,.scene-car.second{background:none;box-shadow:none;border-radius:0;transform-style:preserve-3d;--paint:#dbe8f5;--side:#8198ad;transform:translateZ(4px)}
+.scene-car.second{--paint:#f4bd63;--side:#b77c31;transform:translateZ(4px) rotateZ(180deg)}
+.scene-car:before,.scene-car:after{display:none}
+.car-body,.car-roof,.car-side,.car-end,.wheel{position:absolute;display:block}
+.car-body{inset:0;background:linear-gradient(90deg,var(--side),var(--paint) 25% 80%,var(--side));border-radius:8px;transform:translateZ(12px);box-shadow:0 0 0 1px #ffffff55}
+.car-roof{left:6px;right:6px;top:17px;height:36px;border-radius:6px;background:linear-gradient(#344d63 0 25%,var(--paint) 26% 75%,#344d63 76%);transform:translateZ(24px);box-shadow:0 0 0 1px #fff5}
+.car-side{width:72px;height:12px;top:30px;background:linear-gradient(var(--paint),var(--side));border-radius:3px;transform:rotateZ(90deg) rotateX(-90deg);transform-origin:center}
+.car-side.left{left:-36px}.car-side.right{left:4px}
+.car-end{width:40px;height:12px;background:var(--side);transform:rotateX(90deg);border-radius:3px}
+.car-end.front{top:-6px;background:linear-gradient(90deg,#fff9bd 0 20%,var(--side) 20% 80%,#fff9bd 80%)}
+.car-end.rear{bottom:-6px;background:linear-gradient(90deg,#e84b4b 0 20%,var(--side) 20% 80%,#e84b4b 80%)}
+.wheel{width:9px;height:15px;background:#20262b;border-radius:4px;box-shadow:inset 0 0 0 2px #111;transform:translateZ(4px)}
+.w1,.w2{left:-4px}.w3,.w4{right:-4px}.w1,.w3{top:12px}.w2,.w4{bottom:12px}
+.scene-building{transform-style:preserve-3d;background:#c3b19c;box-shadow:none;transform:translateZ(0)}
+.scene-building i{position:absolute;inset:0;background:linear-gradient(135deg,#eee4d6,#c9b8a2);transform:translateZ(44px);border:2px solid #fff5}
+.scene-building b{position:absolute;left:0;right:0;bottom:-22px;height:44px;background:repeating-linear-gradient(90deg,#9b8b79 0 9px,#55768a 9px 16px,#9b8b79 16px 24px);transform:rotateX(-90deg)}
+.scene-tree{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#a2d68c,#427a45 70%);box-shadow:8px 12px 0 #294f3844;transform:translateZ(22px)}
+.tree-a{left:15%;top:70%}.tree-b{right:12%;top:15%}
+.night .scene-car .car-end.front{box-shadow:0 -8px 15px #fff5a9}
+.wet .scene-road{background:linear-gradient(100deg,#323d49,#657e90 45%,#3b4b58)}
+@media(max-width:480px){.scene{height:270px}.scene-world{scale:.85}}
+
+/* Angular low-poly sedans and four-sided pedestrian junction */
+.scene-car{--paint:#d82e35;--side:#a71925;width:38px;height:76px}
+.scene-car.second{--paint:#327cdb;--side:#21549c}
+.car-body{border-radius:2px;transform:translateZ(12px);background:linear-gradient(90deg,var(--side),var(--paint) 18% 82%,var(--side));box-shadow:none}
+.car-roof{left:6px;right:6px;top:26px;height:23px;border-radius:1px;background:var(--paint);transform:translateZ(25px);box-shadow:none}
+.car-glass,.car-window{position:absolute;background:linear-gradient(120deg,#101820,#344554);display:block}
+.car-glass{left:5px;right:5px;height:18px;border:2px solid var(--paint)}
+.windshield{top:12px;transform:translateZ(18px) rotateX(46deg)}
+.rear-glass{top:45px;transform:translateZ(18px) rotateX(-46deg)}
+.car-window{width:37px;height:13px;top:31px;clip-path:polygon(0 100%,23% 0,77% 0,100% 100%);background:linear-gradient(90deg,#17232c 0 46%,var(--paint) 46% 53%,#17232c 53%);border-bottom:2px solid var(--paint)}
+.window-left{left:-15px;transform:translateZ(18px) rotateZ(90deg) rotateX(-68deg)}
+.window-right{right:-15px;transform:translateZ(18px) rotateZ(-90deg) rotateX(-68deg)}
+.car-side{width:76px;height:12px;top:32px;border-radius:1px;background:linear-gradient(var(--paint) 0 72%,#25282d 72%);transform:translateZ(6px) rotateZ(90deg) rotateX(-90deg)}
+.car-side.left{left:-38px}.car-side.right{left:0}
+.car-end{width:38px;height:12px;border-radius:1px;transform:translateZ(6px) rotateX(90deg)}
+.car-end.front{background:linear-gradient(0deg,#222 0 32%,transparent 32%),linear-gradient(90deg,#fff8d8 0 20%,var(--paint) 20% 80%,#fff8d8 80%)}
+.car-end.rear{background:linear-gradient(0deg,#222 0 32%,transparent 32%),linear-gradient(90deg,#ff4545 0 20%,var(--paint) 20% 80%,#ff4545 80%)}
+.wheel{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#a7adb3 0 36%,#25282c 40% 72%,#111 75%);box-shadow:none;transform:translateZ(6px) rotateY(90deg)}
+.w1,.w2{left:-8px}.w3,.w4{right:-8px}
+.scene-crossroad{top:34%;height:32%;border:0;background:#434b55}
+.has_junction .scene-road:after{display:none}
+.junction-markings,.junction-crossings{display:none;position:absolute;inset:0;pointer-events:none}
+.has_junction .junction-markings,.has_junction.has_crossing .junction-crossings{display:block}
+.has_junction .scene-crossing{display:none}
+.junction-markings i,.junction-crossings i{position:absolute;display:block}
+.junction-markings i:nth-child(1),.junction-markings i:nth-child(2){left:50%;width:2px;height:25%;background:repeating-linear-gradient(0deg,#eee 0 10px,transparent 10px 20px)}
+.junction-markings i:nth-child(1){top:0}.junction-markings i:nth-child(2){bottom:0}
+.junction-markings i:nth-child(3),.junction-markings i:nth-child(4){top:50%;height:2px;width:25%;background:repeating-linear-gradient(90deg,#eee 0 10px,transparent 10px 20px)}
+.junction-markings i:nth-child(3){left:0}.junction-markings i:nth-child(4){right:0}
+.junction-crossings i:nth-child(1),.junction-crossings i:nth-child(2){left:35%;width:30%;height:5%;background:repeating-linear-gradient(90deg,#f5f5f5 0 8px,transparent 8px 15px)}
+.junction-crossings i:nth-child(1){top:28%}.junction-crossings i:nth-child(2){top:67%}
+.junction-crossings i:nth-child(3),.junction-crossings i:nth-child(4){top:35%;height:30%;width:5%;background:repeating-linear-gradient(0deg,#f5f5f5 0 8px,transparent 8px 15px)}
+.junction-crossings i:nth-child(3){left:28%}.junction-crossings i:nth-child(4){left:67%}
+.has_junction .scene-road{border-color:transparent}
+.has_junction .scene-crossroad{background:linear-gradient(0deg,#aeb9bd 0 2px,#434b55 2px calc(100% - 2px),#aeb9bd calc(100% - 2px));clip-path:polygon(0 0,34% 0,34% 2%,66% 2%,66% 0,100% 0,100% 100%,66% 100%,66% 98%,34% 98%,34% 100%,0 100%)}
+
+.scene .scene-weather{display:none}.weather-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.wet .scene-road,.wet .scene-crossroad{background:linear-gradient(110deg,#303e4b,#637c8b 43%,#3e505e 65%,#35434e)}.wet .scene-road:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 24%,#b4d7ed66 0 6%,transparent 10%),radial-gradient(ellipse at 70% 78%,#b4d7ed55 0 8%,transparent 12%);pointer-events:none}.wet .scene-car:after{display:block;content:'';position:absolute;inset:0;background:var(--paint);opacity:.15;filter:blur(5px);transform:translate(5px,8px) translateZ(-3px)}.scene.fog:after{background:radial-gradient(ellipse at 50% 70%,#dce8ee55,#dce8eecc);backdrop-filter:blur(2px)}
+
+/* Upright mast with optional overhead signal */
+.has_signal .scene-signal{left:69%;top:33%;width:8px;height:8px;background:none;border-radius:0;transform:translateZ(2px);transform-style:preserve-3d}
+.signal-pole{position:absolute;width:5px;height:76px;left:1px;top:-38px;background:linear-gradient(90deg,#69767d,#d5dce0,#87949a);transform:translateZ(38px) rotateX(-90deg);border-radius:3px}
+.signal-head{position:absolute;width:13px;height:32px;background:#222a2e;border-radius:4px;padding:2px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;box-shadow:2px 0 #1119;transform:translateZ(48px) rotateX(-90deg)}
+.signal-head i{width:8px;height:8px;border-radius:50%;background:#49292b;box-shadow:inset 0 1px 2px #0009;border-top:2px solid #111}
+.signal-head i:nth-child(2){background:#55451f}.signal-head i:nth-child(3){background:#42e477;box-shadow:0 0 5px #42e47788}
+.signal-head.primary{left:-3px;top:-16px}
+.signal-arm,.signal-head.overhead{display:none}
+.has_junction .signal-arm{display:block;position:absolute;left:-65px;top:1px;width:70px;height:4px;background:linear-gradient(#d5dce0,#78858d);transform:translateZ(76px);border-radius:3px}
+.has_junction .signal-head.overhead{display:flex;left:-65px;top:-16px;transform:translateZ(60px) rotateX(-90deg)}
+.night .signal-head i:nth-child(3){box-shadow:0 0 10px #42e477}
