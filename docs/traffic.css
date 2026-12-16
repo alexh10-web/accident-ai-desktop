@@ -1,0 +1,197 @@
+/* Living miniature city. Vehicles are volumetric CSS models placed on the existing 420×420 road plane. */
+.traffic-layer{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.traffic-vehicle{position:absolute;top:0;left:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.scene .traffic-model{left:0;top:0;width:38px;height:76px;transform:translate(-50%,-50%) scale3d(var(--vehicle-w,.65),var(--vehicle-l,.65),var(--vehicle-z,.7));transform-style:preserve-3d;--paint:inherit;--side:inherit}
+.scene .traffic-model .car-body{border-radius:5px}
+.scene .traffic-model .car-roof{border-radius:3px}
+.scene .traffic-model .car-end{border-radius:3px}
+.scene .traffic-model .car-side{border-radius:2px}
+.traffic-cargo,.traffic-livery,.traffic-lightbar,.traffic-ladder{display:none;position:absolute;pointer-events:none}
+.vehicle-compact .car-roof{top:18px;height:35px}
+.vehicle-compact .windshield{top:6px}
+.vehicle-compact .rear-glass{top:52px;transform:translateZ(17px) rotateX(-54deg)}
+.vehicle-suv{--vehicle-z:.95}
+.vehicle-suv .car-roof{top:20px;height:34px;transform:translateZ(27px)}
+.vehicle-suv .car-window{height:16px;top:29px;transform:translateZ(19px) rotateZ(90deg) rotateX(-70deg)}
+.vehicle-suv .window-right{transform:translateZ(19px) rotateZ(-90deg) rotateX(-70deg)}
+.vehicle-suv .car-body{box-shadow:0 0 0 2px #30383b55}
+.vehicle-van,.vehicle-ambulance,.vehicle-bus{--vehicle-z:1.04}
+.vehicle-truck,.vehicle-fire{--vehicle-z:1.02}
+.vehicle-utility{--vehicle-z:.9}
+.vehicle-van .car-roof,.vehicle-ambulance .car-roof,.vehicle-bus .car-roof{top:16px;height:48px;transform:translateZ(26px);background:var(--paint)}
+.vehicle-van .windshield,.vehicle-ambulance .windshield,.vehicle-bus .windshield{top:5px}
+.vehicle-van .rear-glass,.vehicle-ambulance .rear-glass,.vehicle-bus .rear-glass{top:59px;height:12px}
+.vehicle-van .car-window,.vehicle-ambulance .car-window{width:24px;top:16px}
+.vehicle-bus .car-window{width:61px;height:14px;top:31px;background:repeating-linear-gradient(90deg,#233947 0 12px,var(--paint) 12px 15px);clip-path:none}
+.vehicle-bus .window-left{left:-28px}
+.vehicle-bus .window-right{right:-28px}
+.vehicle-van .traffic-cargo,.vehicle-ambulance .traffic-cargo,.vehicle-truck .traffic-cargo,.vehicle-fire .traffic-cargo,.vehicle-utility .traffic-cargo{display:block;transform-style:preserve-3d;left:4px;right:4px;top:31px;height:42px}
+.vehicle-van .traffic-cargo,.vehicle-ambulance .traffic-cargo{top:21px;height:51px}
+.traffic-cargo i{position:absolute;display:block}
+.cargo-top{inset:0;transform:translateZ(30px);background:linear-gradient(125deg,#ffffff32,var(--paint) 55%);border:1px solid #ffffff3b;border-radius:2px}
+.cargo-left,.cargo-right{height:20px;width:42px;top:11px;background:linear-gradient(var(--paint),var(--side));transform:translateZ(20px) rotateZ(90deg) rotateX(-90deg)}
+.cargo-left{left:-21px}
+.cargo-right{right:-21px}
+.cargo-back{height:20px;left:0;right:0;bottom:-10px;background:var(--side);transform:translateZ(20px) rotateX(90deg)}
+.vehicle-van .cargo-left,.vehicle-van .cargo-right,.vehicle-ambulance .cargo-left,.vehicle-ambulance .cargo-right{width:51px;top:15px}
+.vehicle-van .cargo-left,.vehicle-ambulance .cargo-left{left:-25.5px}
+.vehicle-van .cargo-right,.vehicle-ambulance .cargo-right{right:-25.5px}
+.vehicle-truck .car-roof,.vehicle-fire .car-roof,.vehicle-utility .car-roof{top:8px;height:19px;transform:translateZ(24px)}
+.vehicle-truck .windshield,.vehicle-fire .windshield,.vehicle-utility .windshield{top:0;height:13px}
+.vehicle-truck .rear-glass,.vehicle-fire .rear-glass,.vehicle-utility .rear-glass{display:none}
+.vehicle-truck .cargo-top{background:repeating-linear-gradient(90deg,var(--paint) 0 4px,var(--side) 4px 5px)}
+.vehicle-fire .cargo-left,.vehicle-fire .cargo-right{background:repeating-linear-gradient(0deg,#aeb3ae 0 3px,#747b78 3px 4px);border:3px solid #b72b28}
+.vehicle-fire .traffic-ladder{display:block;left:13px;top:33px;width:12px;height:35px;border-inline:2px solid #ced5d8;background:repeating-linear-gradient(0deg,transparent 0 4px,#dce2e5 4px 6px);transform:translateZ(32px)}
+.vehicle-utility .cargo-top{background:repeating-linear-gradient(45deg,#e5a84c 0 7px,#624c32 7px 9px)}
+.vehicle-police .car-side{background:linear-gradient(#f5f7f7 0 35%,#2969b6 35% 64%,#f5f7f7 64% 74%,#29353d 74%)}
+.vehicle-police .traffic-livery,.vehicle-ambulance .traffic-livery,.vehicle-fire .traffic-livery,.vehicle-utility .traffic-livery{display:block;left:8px;right:8px;top:19px;height:7px;transform:translateZ(25px);background:#2b66ab;border-radius:1px}
+.vehicle-ambulance .traffic-livery{background:#e3443b;top:41px;transform:translateZ(31px)}
+.vehicle-ambulance .cargo-left,.vehicle-ambulance .cargo-right{background:linear-gradient(#fff 0 37%,#d14039 37% 56%,#fff 56%)}
+.vehicle-fire .traffic-livery{background:#e8e8d9;top:15px;transform:translateZ(25px)}
+.vehicle-utility .traffic-livery{background:#ebd063;top:16px;transform:translateZ(25px)}
+.vehicle-police .traffic-lightbar,.vehicle-ambulance .traffic-lightbar,.vehicle-fire .traffic-lightbar,.vehicle-utility .traffic-lightbar{display:flex;left:7px;right:7px;top:25px;height:6px;gap:2px;transform:translateZ(29px);background:#46545c;border-radius:2px;padding:1px}
+.vehicle-ambulance .traffic-lightbar{top:13px;transform:translateZ(31px)}
+.vehicle-fire .traffic-lightbar,.vehicle-utility .traffic-lightbar{top:7px;transform:translateZ(27px)}
+.traffic-lightbar i{display:block;flex:1;background:#58b7ff;border-radius:1px;box-shadow:0 0 5px #51b7ff;animation:service-flash 1.75s steps(1,end) infinite}
+.traffic-lightbar i:nth-child(2){animation-delay:.7s}
+.vehicle-utility .traffic-lightbar i{background:#ffbb40;box-shadow:0 0 5px #ffae32;animation-duration:2.4s}
+.vehicle-fire .traffic-lightbar i:nth-child(2){background:#f45b52;box-shadow:0 0 5px #ff6d55}
+@keyframes service-flash{0%,30%,100%{opacity:.9}15%,65%{opacity:.32}}
+.traffic-vehicle.braking .car-end.rear{box-shadow:0 0 6px 2px #f54d45}
+.traffic-glow{display:none;position:absolute;left:-15px;top:-62px;width:30px;height:43px;transform:translateZ(1px);background:linear-gradient(0deg,#f9f4d15b,transparent);clip-path:polygon(15% 100%,85% 100%,100% 0,0 0);pointer-events:none}
+.scene.night .traffic-glow{display:block}
+.scene.night .traffic-model .car-end.front{box-shadow:0 0 7px 2px #fff3bd98}
+.scene.night .traffic-model .car-end.rear{box-shadow:0 0 3px #f44537a8}
+.scene.night .traffic-vehicle.braking .car-end.rear{box-shadow:0 0 7px 2px #f54d45}
+.scene.traffic-paused .traffic-lightbar i,.scene.traffic-paused .person-leg,.scene.traffic-paused .person-arm{animation-play-state:paused!important}
+
+/* Pedestrians stand upright on the plane, walking in small groups along the zebra. */
+.traffic-pedestrian{position:absolute;top:0;left:0;transform-style:preserve-3d;will-change:transform}
+.person-shadow{position:absolute;left:-5px;top:-2px;width:10px;height:6px;border-radius:50%;background:#0003;transform:translateZ(.2px)}
+.person-figure{position:absolute;width:10px;height:23px;left:-5px;bottom:0;transform-origin:center bottom;transform:rotateX(-90deg);transform-style:preserve-3d}
+.person-figure i{display:block;position:absolute;border-radius:3px}
+.person-head{left:2px;top:0;width:6px;height:6px;background:#dcb697;box-shadow:inset 0 2px #594434}
+.person-coat{left:1px;top:6px;width:8px;height:10px;background:var(--coat,#597b90);box-shadow:inset 0 1px #ffffff42}
+.person-leg{width:3px;height:9px;top:14px;background:#263137;transform-origin:center top}
+.person-leg.left{left:1px}.person-leg.right{right:1px;animation-delay:-.36s}
+.person-arm{width:2.5px;height:8px;top:7px;background:var(--coat,#597b90);transform-origin:center top}
+.person-arm.left{left:-1px;animation-delay:-.36s}.person-arm.right{right:-1px}
+.walking .person-leg,.walking .person-arm{animation:person-step .72s ease-in-out infinite alternate}
+.walking .person-leg.right,.walking .person-arm.left{animation-delay:-.72s}
+@keyframes person-step{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+.person-umbrella{display:none;position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;transform:translateZ(24px);background:conic-gradient(var(--coat),#dfd9cf 15%,var(--coat) 27%,#dfd9cf 39%,var(--coat) 52%,#dfd9cf 65%,var(--coat) 77%,#dfd9cf 89%,var(--coat));box-shadow:inset 0 1px 2px #fff6,0 1px 2px #0003}
+.umbrella .person-umbrella{display:block}
+
+/* More street context, without introducing additional model inputs. */
+.scene-walkways{position:absolute;inset:0;pointer-events:none}
+.scene-walkways i{position:absolute;background:repeating-linear-gradient(0deg,#c8c8bc 0 12px,#b6b9b0 12px 13px);box-shadow:inset 0 0 0 1px #9ca39a}
+.scene-walkways .walk-v{width:13px;height:50%}
+.scene-walkways .walk-v.west{left:calc(34% - 13px)}
+.scene-walkways .walk-v.east{left:66%}
+.scene-walkways .walk-v.top{top:0}
+.scene-walkways .walk-v.bottom{top:50%}
+.has_junction .scene-walkways .walk-v{height:34%}
+.has_junction .scene-walkways .walk-v.bottom{top:66%}
+.scene-walkways .walk-h{display:none;width:34%;height:13px;background:repeating-linear-gradient(90deg,#c8c8bc 0 12px,#b6b9b0 12px 13px)}
+.has_junction .scene-walkways .walk-h{display:block}
+.scene-walkways .walk-h.north{top:calc(34% - 13px)}
+.scene-walkways .walk-h.south{top:66%}
+.scene-walkways .walk-h.start{left:0}
+.scene-walkways .walk-h.end{left:66%}
+.scene-lamp{position:absolute;transform-style:preserve-3d;width:4px;height:4px;background:#616a66}
+.scene-lamp.lamp-a{left:29%;top:18%}.scene-lamp.lamp-b{left:70%;top:82%}
+.scene-lamp i{position:absolute;width:3px;height:55px;top:-27px;left:0;background:#87908f;transform:translateZ(27px) rotateX(-90deg);border-radius:2px}
+.scene-lamp b{position:absolute;width:14px;height:5px;left:-2px;top:-1px;transform:translateZ(55px);background:#727e7c;border-radius:3px}
+.scene.night .scene-lamp b{background:#f7d99c;box-shadow:0 0 12px 5px #ffd89b70}
+.scene.night .scene-lamp::after{content:'';position:absolute;width:55px;height:55px;left:-26px;top:-26px;border-radius:50%;background:radial-gradient(#ffe69f39,transparent 70%);transform:translateZ(.5px)}
+.lab-page .scene.snow .scene-world{background:repeating-linear-gradient(45deg,#d9e3dd 0 24px,#e6ebe7 24px 48px)}
+.lab-page .scene.night.snow .scene-world{background:#8c9f96}
+.scene.snow .scene-tree{background:radial-gradient(circle at 30% 25%,#edf6ec,#7b9b7a 70%)}
+.scene.snow .scene-walkways i{background:#dce1dc}
+.scene.wet .scene-walkways i{background:#9da9a0}
+
+/* Existing visible signal follows the scene's synthetic traffic phase. */
+.scene[data-traffic-light] .signal-head i:first-child{background:#49292b;box-shadow:inset 0 1px 2px #0009}
+.scene[data-traffic-light] .signal-head i:nth-child(2){background:#55451f;box-shadow:inset 0 1px 2px #0009}
+.scene[data-traffic-light] .signal-head i:nth-child(3){background:#264b36;box-shadow:inset 0 1px 2px #0009}
+.scene[data-traffic-light="red"] .signal-head i:first-child{background:#f14b43;box-shadow:0 0 6px #f14b4366}
+.scene[data-traffic-light="yellow"] .signal-head i:nth-child(2){background:#ffc54b;box-shadow:0 0 6px #ffc54b66}
+.scene[data-traffic-light="green"] .signal-head i:nth-child(3){background:#42e477;box-shadow:0 0 6px #42e47788}
+.scene-meta{display:grid;min-width:0;gap:4px}
+#traffic-label{font-size:11px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums}
+#traffic-pause[aria-pressed=true]{color:var(--green)}
+.lab-page .rotation-controls{flex-shrink:0}
+@media(max-width:400px){.lab-page .rotation-controls{gap:3px}.lab-page .rotation-controls button{min-width:32px;padding:7px 8px}#traffic-label{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.traffic-lightbar i,.person-leg,.person-arm{animation:none!important}}
+
+
+/* Neighbourhood café: four upright walls, a flat roof and a readable fascia.
+   The 102 × 70 footprint sits outside both carriageways and their sidewalks. */
+.scene-cafe{
+  --cafe-width:102px;--cafe-depth:70px;--cafe-height:56px;
+  position:absolute;display:none;left:16px;top:20px;
+  width:var(--cafe-width);height:var(--cafe-depth);
+  transform-style:preserve-3d;pointer-events:none;
+}
+.scene.has_amenity .scene-cafe{display:block}
+.cafe-footprint{position:absolute;inset:0;background:#c9c1b2;box-shadow:4px 5px 6px #24372d42;transform:translateZ(.2px)}
+.cafe-wall{position:absolute;background:linear-gradient(90deg,#ccc5b7,#e9e3d8);border:1px solid #83897b45;transform-style:preserve-3d;backface-visibility:hidden}
+.cafe-front,.cafe-wall-back{left:0;width:100%;height:var(--cafe-height)}
+.cafe-front{bottom:-28px;transform:translateZ(28px) rotateX(-90deg);background:#dcd8cb;border-bottom:4px solid #7d8277}
+.cafe-wall-back{top:-28px;transform:translateZ(28px) rotateX(90deg);background:repeating-linear-gradient(90deg,#c8c2b5 0 24px,#b6b3a5 24px 25px)}
+.cafe-wall-left,.cafe-wall-right{top:0;width:var(--cafe-height);height:100%;background:repeating-linear-gradient(0deg,#c6c1b2 0 22px,#a9aa9a 22px 23px)}
+.cafe-wall-left{left:-28px;transform:translateZ(28px) rotateY(-90deg)}
+.cafe-wall-right{right:-28px;transform:translateZ(28px) rotateY(90deg)}
+.cafe-sign{
+  position:absolute;top:4px;left:3px;right:3px;height:20px;
+  display:flex;align-items:center;justify-content:center;
+  background:#263c36;color:#fff4dc;border:1px solid #7c9180;
+  border-radius:2px;font:700 13px/1 system-ui,-apple-system,sans-serif;
+  letter-spacing:-.3px;white-space:nowrap;box-shadow:0 2px 2px #172a2430;
+  transform:translateZ(.6px);
+}
+.cafe-storefront{position:absolute;left:6px;right:6px;bottom:0;height:26px;display:grid;grid-template-columns:1fr 19px 1fr;gap:3px}
+.cafe-window,.cafe-door{position:relative;display:block;border:2px solid #566861;background:linear-gradient(135deg,#9eb7ba 0 32%,#d1e0df 33% 40%,#597e85 42% 100%);box-shadow:inset 0 0 0 1px #e4e6d54d}
+.cafe-window:after{content:'';position:absolute;top:0;bottom:0;left:48%;border-left:1px solid #566861}
+.cafe-door{background:linear-gradient(130deg,#405c60,#739494);border-bottom:0}
+.cafe-door:after{content:'';position:absolute;right:2px;top:12px;width:2px;height:7px;border-radius:1px;background:#d8b76c}
+.cafe-roof{position:absolute;inset:-3px;background:linear-gradient(125deg,#64716a,#435b53);border:3px solid #939d91;transform:translateZ(56px);box-shadow:0 2px 0 #344b42;transform-style:preserve-3d}
+.cafe-skylight{position:absolute;left:19px;top:16px;width:38px;height:21px;border:3px solid #aeb9ad;background:repeating-linear-gradient(90deg,#7592a0 0 10px,#afc3c6 10px 12px);box-shadow:0 2px 1px #23382f66;transform:translateZ(1px)}
+.cafe-roof-vent{position:absolute;right:11px;top:10px;width:13px;height:16px;background:repeating-linear-gradient(0deg,#b3bdb3 0 2px,#596960 2px 4px);border:2px solid #89978d;transform:translateZ(3px)}
+.cafe-awning{position:absolute;left:1px;right:1px;top:100%;height:12px;background:repeating-linear-gradient(90deg,#385e50 0 12px,#f3e8cd 12px 24px);transform:translateZ(29px) rotateX(-12deg);transform-origin:top;border-bottom:2px solid #a5a58b}
+.cafe-step{position:absolute;width:24px;height:5px;left:39px;top:100%;background:#a7a69b;transform:translateZ(1.5px)}
+.cafe-patio{position:absolute;left:0;right:0;top:100%;height:30px;background:repeating-linear-gradient(90deg,#d9d4c7 0 13px,#b6b6a8 13px 14px);border:1px solid #acb3a4;transform:translateZ(.4px);transform-style:preserve-3d}
+.cafe-path{position:absolute;left:100%;top:calc(100% + 15px);width:12px;height:12px;background:#c8c8bc;transform:translateZ(.5px)}
+.cafe-table{position:absolute;top:13px;width:13px;height:13px;border-radius:50%;background:#ae8760;border:1px solid #ece1c7;box-shadow:0 2px 0 #806849,2px 3px 4px #0003;transform:translateZ(8px)}
+.cafe-table.table-a{left:12px}.cafe-table.table-b{right:12px}
+.cafe-planter{position:absolute;width:8px;height:8px;top:22px;border-radius:2px;background:#746e59;border:1px solid #aaa290;transform:translateZ(3px);transform-style:preserve-3d}
+.cafe-planter:after{content:'';position:absolute;inset:-1px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#a7c58a,#426c46);transform:translateZ(5px)}
+.cafe-planter.planter-a{left:3px}.cafe-planter.planter-b{right:3px}
+.scene.night .cafe-sign{color:#fff3ca;border-color:#a9bc9c;box-shadow:0 0 6px #dce5a875}
+.scene.night .cafe-window,.scene.night .cafe-door{background:linear-gradient(135deg,#f8e6ab,#d8b16a);box-shadow:0 0 6px #f7d68c75}
+.scene.snow .cafe-roof{background:#e5ebe8;border-color:#d4ded7}
+.scene.snow .cafe-patio{background:#dce1dc}
+.scene.snow .cafe-awning{border-top:3px solid #e8efeb}
+.scene.wet .cafe-patio{background:#a9afa7}
+
+/* Scripted accident vignette: separate layer, no impact on the traffic engine. */
+.crash-layer{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.scene.traffic-demo .traffic-layer{visibility:hidden}
+.crash-actor{transform-style:preserve-3d}
+.crash-actor .traffic-glow{display:none}
+.crash-wreck .traffic-model .car-body,.crash-wreck .traffic-model .car-roof{background:linear-gradient(125deg,#353536,var(--side) 65%,#282a2b)}
+.crash-wreck .traffic-model .car-glass{background:linear-gradient(140deg,#8499a5,#1e282c)}
+.crash-effect{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
+.crash-shadow,.crash-ground-glow{position:absolute;left:-20px;top:-29px;width:40px;height:58px;border-radius:50%;background:radial-gradient(ellipse,#191b20aa,transparent 70%);opacity:0}
+.crash-ground-glow{left:-37px;top:-37px;width:74px;height:74px;background:radial-gradient(circle,#ff903ba8,#ffbe493e 38%,transparent 69%);transform:translateZ(.8px)}
+.crash-flame{position:absolute;left:-15px;top:-18px;width:30px;height:36px;transform:translateZ(26px) rotateX(-90deg);opacity:0;transform-style:preserve-3d}
+.crash-flame i{position:absolute;bottom:0;display:block;width:17px;height:27px;background:linear-gradient(0deg,#fff1ad 3%,#ffd248 27%,#f57f20 55%,#ce3c17 85%,transparent);border-radius:68% 32% 53% 47% / 80% 75% 25% 20%;transform-origin:50% 100%;animation:crash-fire .83s ease-in-out infinite alternate}
+.crash-flame i:nth-child(1){left:0;height:24px;animation-delay:-.4s}
+.crash-flame i:nth-child(2){left:8px;height:34px;background:linear-gradient(0deg,#fff9bd,#ffc647 44%,#e96a1d 73%,transparent);animation-delay:-.2s}
+.crash-flame i:nth-child(3){right:0;height:28px;animation-delay:-.7s}
+@keyframes crash-fire{0%{transform:scale(.88,.9) rotate(-8deg)}100%{transform:scale(1.05,1.12) rotate(7deg)}}
+.crash-blast{position:absolute;left:-25px;top:-25px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#fff6c4 0 10%,#ffb640 25%,#ef6d29 45%,#6e3f2a88 62%,transparent 73%);opacity:0}
+.crash-smoke{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#444348 0 28%,#605957 48%,#65605b55 65%,transparent 73%);opacity:0}
+.crash-spark{position:absolute;left:-4px;top:-1px;width:8px;height:2px;background:#ffe4a3;border-radius:50%;box-shadow:0 0 4px #f7a23c;opacity:0}
+.scene.traffic-paused .crash-flame i,.scene.crash-static .crash-flame i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.crash-flame i{animation:none}}

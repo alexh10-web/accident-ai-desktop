@@ -1,1 +1,10 @@
-const CACHE='accident-web-v11';const FILES=['./','./index.html','./style.css?v=11','./renderer.js?v=11','./lab.js?v=11','./lab.css?v=11','./weather.js?v=11','./model.js','./model.json','./manifest.webmanifest','./icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('accident-web-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith((e.request.mode==='navigate'||/\.(css|js)$/.test(new URL(e.request.url).pathname)?fetch(e.request,{cache:'no-cache'}).catch(()=>caches.match(e.request)):caches.match(e.request).then(r=>r||fetch(e.request))));});
+const CACHE='accident-web-public-v20';
+const FILES=['./','./index.html','./style.css?v=11','./renderer.js?v=13','./lab.js?v=11','./lab.css?v=11','./minimal-lab.css?v=2','./traffic.css?v=3','./traffic.js?v=1','./crash.js?v=1','./traffic-scene.js?v=2','./weather.js?v=11','./model.js','./model.json','./manifest.webmanifest','./icon.svg'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&(k.startsWith('accident-web-public-')||k==='accident-web-v11')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const url=new URL(e.request.url),scope=new URL(self.registration.scope);
+ if(e.request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+ const networkFirst=e.request.mode==='navigate'||/\.(css|js)$/.test(url.pathname);
+ e.respondWith(caches.open(CACHE).then(async cache=>networkFirst?fetch(e.request,{cache:'no-cache'}).catch(()=>cache.match(e.request)):(await cache.match(e.request))||fetch(e.request)));
+});
