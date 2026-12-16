@@ -118,7 +118,7 @@
   function pluralCars(n){const k=n%10,m=n%100;return m>=11&&m<=14?'машин':k===1?'машина':k>=2&&k<=4?'машины':'машин'}
   function setPaused(value){
     paused=value;scene.classList.toggle('traffic-paused',paused);
-    pauseButton.textContent=paused?'▶':'Ⅱ';
+    pauseButton.textContent=paused?'▶':'II';
     pauseButton.setAttribute('aria-pressed',String(paused));
     const label=paused?'Возобновить движение':'Приостановить движение';
     pauseButton.setAttribute('aria-label',label);pauseButton.title=label;

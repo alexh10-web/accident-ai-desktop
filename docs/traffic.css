@@ -195,3 +195,9 @@
 .crash-spark{position:absolute;left:-4px;top:-1px;width:8px;height:2px;background:#ffe4a3;border-radius:50%;box-shadow:0 0 4px #f7a23c;opacity:0}
 .scene.traffic-paused .crash-flame i,.scene.crash-static .crash-flame i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.crash-flame i{animation:none}}
+
+/* Keep play/pause legible in fonts without Unicode media-control glyphs. */
+.lab-page #traffic-pause{font-size:0;display:grid;place-items:center}
+#traffic-pause::before{content:"";width:11px;height:14px;border-inline:3px solid currentColor;box-sizing:border-box}
+#traffic-pause[aria-pressed=true]::before{width:0;height:0;border:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid currentColor}
+.lab-page.liquid .scene-world,.lab-page.minimal .scene-world{top:46%}

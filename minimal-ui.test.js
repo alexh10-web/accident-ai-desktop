@@ -11,7 +11,7 @@ for(const id of ['scene','scene-world','scene-left','scene-right','scene-label',
 assert(html.indexOf('class="lab-workspace"')<html.indexOf('id="scene"'));
 assert(html.includes('minimal-lab.css?v=2'));
 assert(fs.readFileSync('docs/sw.js','utf8').includes('./minimal-lab.css?v=2'));
-for(const asset of ['traffic.css?v=3','traffic.js?v=1','crash.js?v=1','traffic-scene.js?v=2']){
+for(const asset of ['traffic.css?v=4','traffic.js?v=1','crash.js?v=1','traffic-scene.js?v=3']){
  assert(html.includes(asset));
  assert(fs.readFileSync('docs/sw.js','utf8').includes('./'+asset));
 }
