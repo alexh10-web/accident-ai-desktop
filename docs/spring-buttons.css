@@ -1,0 +1,51 @@
+/* Elastic, touch-responsive buttons; keep the existing theme colors. */
+.lab-page button {
+  position: relative;
+  letter-spacing: -.02em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transform: none !important;
+  transition-property: background-color, color, border-color, opacity, filter !important;
+}
+
+.lab-page button:not([data-accent]) {
+  border-radius: 999px !important;
+}
+
+.lab-page button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 .5px 0 rgb(255 255 255 / .65);
+  pointer-events: none;
+  background: radial-gradient(circle at var(--button-light-x, 50%) var(--button-light-y, 50%),
+    rgb(255 255 255 / var(--button-light-alpha, 0)), transparent 150px);
+}
+
+.lab-page button#appearance-trigger::before {
+  box-shadow: none;
+}
+
+.lab-page button[data-button-motion] {
+  z-index: 3;
+  transform: translate3d(var(--button-x, 0px), var(--button-y, 0px), 0)
+    scale(var(--button-sx, 1), var(--button-sy, 1)) !important;
+}
+
+.lab-page button:focus-visible {
+  outline: 2px solid var(--accent, var(--green));
+  outline-offset: 3px;
+}
+
+.lab-page button:disabled::before {
+  background: none;
+}
+
+/* Static feedback instead of movement for reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .lab-page button[data-button-motion] { transform: none !important; }
+  .lab-page button:not(:disabled):active::before {
+    background: radial-gradient(circle at center, rgb(255 255 255 / .2), transparent 150px);
+  }
+}
