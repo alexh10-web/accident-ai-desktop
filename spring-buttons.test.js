@@ -105,12 +105,14 @@ reduce.matches = true; reduce.emit('change');
 assert(!moving(b));
 
 const html = read('docs/index.html'), worker = read('docs/sw.js'), css = read('docs/spring-buttons.css');
-for (const asset of ['spring-buttons.css?v=1', 'spring-buttons.js?v=1']) {
+for (const asset of ['spring-buttons.css?v=2', 'spring-buttons.js?v=1']) {
   assert(html.includes(asset), 'Page includes ' + asset);
   assert(worker.includes('./' + asset), 'Offline cache includes ' + asset);
 }
 assert(css.includes('prefers-reduced-motion'));
 assert(css.includes('radial-gradient'));
+assert(css.includes('button:not(#traffic-pause)::before'));
+assert(css.includes('button#traffic-pause::after'));
 assert(css.includes('border-radius: 999px'));
 assert(css.includes('letter-spacing: -.02em'));
 console.log('PASS: pointer press and drag, damped return (60/120Hz), compact controls, pointer cancellation, keyboard, disabled state, rapid re-press, blur, reduced motion and PWA assets.');

@@ -12,7 +12,9 @@
   border-radius: 999px !important;
 }
 
-.lab-page button::before {
+/* The traffic pause/play icon already occupies ::before. */
+.lab-page button:not(#traffic-pause)::before,
+.lab-page button#traffic-pause::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -38,14 +40,16 @@
   outline-offset: 3px;
 }
 
-.lab-page button:disabled::before {
+.lab-page button:not(#traffic-pause):disabled::before,
+.lab-page button#traffic-pause:disabled::after {
   background: none;
 }
 
 /* Static feedback instead of movement for reduced-motion preferences. */
 @media (prefers-reduced-motion: reduce) {
   .lab-page button[data-button-motion] { transform: none !important; }
-  .lab-page button:not(:disabled):active::before {
+  .lab-page button:not(#traffic-pause):not(:disabled):active::before,
+  .lab-page button#traffic-pause:not(:disabled):active::after {
     background: radial-gradient(circle at center, rgb(255 255 255 / .2), transparent 150px);
   }
 }
