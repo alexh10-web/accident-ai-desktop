@@ -1,0 +1,296 @@
+/* Accident AI — quiet, focused Liquid Glass interface.
+   Layout and controls stay independent of the model and traffic scripts. */
+
+body.lab-page.liquid {
+  color: #172b29;
+  --card: rgba(255,255,255,.82);
+  --line: #244e4621;
+  --muted: #526661;
+  --glass-edge: #fff;
+  --glass-shadow: 0 1px 2px #123e3412, 0 12px 32px #123e3409;
+  --surface-secondary: rgba(232,242,238,.72);
+  --control-line: #244e4626;
+  background: radial-gradient(ellipse at 86% 0%, #d7ece6 0%, transparent 54%),
+    linear-gradient(160deg, #f8faf9 0%, #e8f0ed 100%);
+  background-attachment: fixed;
+}
+
+body.lab-page.liquid.dark {
+  color: #edf6f3;
+  --card: rgba(28,44,43,.86);
+  --line: #e1f9f124;
+  --muted: #b6cac5;
+  --glass-edge: #e1f9f126;
+  --glass-shadow: 0 1px 2px #0002, 0 12px 32px #0002;
+  --surface-secondary: rgba(226,249,242,.065);
+  --control-line: #e1f9f12c;
+  background: radial-gradient(ellipse at 86% 0%, #24433d, transparent 57%),
+    linear-gradient(160deg, #14221f, #152724);
+  background-attachment: fixed;
+}
+
+.lab-page.liquid main {
+  max-width: 1360px;
+  padding: 28px clamp(20px,4vw,48px) 0;
+}
+
+.lab-page.liquid .lab-header {
+  min-height: 64px;
+  top: 12px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+  background: var(--card);
+  border: 1px solid var(--glass-edge);
+}
+.lab-page.liquid .brand { gap: 12px; }
+.lab-page.liquid .brand b { font-size: 19px; font-weight: 720; letter-spacing: -.025em; }
+.lab-page.liquid .brand small { font-size: 11px; font-weight: 550; color: var(--muted); }
+.lab-page.liquid .logo {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  border-radius: 13px;
+  letter-spacing: -.05em;
+  font-size: 24px;
+  box-shadow: inset 0 1px 0 #ffffff66, 0 2px 6px #0001;
+}
+.lab-page.liquid #theme {
+  min-height: 44px;
+  padding: 9px 15px;
+  border-color: var(--control-line);
+  background: var(--surface-secondary);
+  box-shadow: none;
+}
+
+.lab-page.liquid .lab-intro { margin: 36px 0 24px; }
+.lab-page.liquid .lab-intro h1 {
+  font-size: clamp(29px,3.8vw,48px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 730;
+  margin: 0 0 10px;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.lab-page.liquid .lab-intro p {
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.lab-page.liquid .lab-workspace {
+  grid-template-columns: minmax(0,1.58fr) minmax(330px,1fr);
+  gap: 20px;
+}
+.lab-page.liquid .lab-visual { gap: 16px; }
+.lab-page.liquid .card {
+  padding: clamp(16px,2vw,24px);
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+.lab-page.liquid .lab-section-head { margin-bottom: 15px; }
+.lab-page.liquid .lab-section-head h2,
+.lab-page.liquid .lab-parameters h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.lab-page.liquid .lab-tools label {
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--muted);
+  gap: 8px;
+  padding: 3px 8px;
+}
+.lab-page.liquid .lab-tools label input {
+  width: 16px; height: 16px;
+}
+.lab-page.liquid .scene {
+  height: clamp(330px,38vw,460px);
+  border-radius: 16px;
+  border: 1px solid var(--control-line);
+  background: radial-gradient(ellipse at 50% 22%, #f8faf8, #d6e5df 76%);
+  box-shadow: inset 0 1px 4px #254e4112;
+}
+.lab-page.liquid .scene.night {
+  background: radial-gradient(ellipse at 50% 22%, #384d59, #182f34 84%);
+}
+.lab-page.liquid.dark .scene:not(.night) {
+  background: radial-gradient(ellipse at 50% 22%, #526e69, #354943 84%);
+}
+.lab-page.liquid .scene-controls {
+  min-height: 48px;
+  margin-top: 12px;
+  gap: 10px;
+}
+.lab-page.liquid .scene-meta { min-width: 0; gap: 4px; }
+.lab-page.liquid #scene-label,
+.lab-page.liquid #traffic-label { font-size: 12px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.lab-page.liquid .rotation-controls { flex-shrink: 0; gap: 6px; }
+.lab-page.liquid .rotation-controls button {
+  width: 44px; height: 44px; min-height: 44px; min-width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-color: var(--control-line);
+  background: var(--surface-secondary);
+  box-shadow: none;
+}
+.lab-page.liquid .scene-note {
+  font-size: 12px; line-height: 1.55; margin: 8px 0 0;
+}
+.lab-page.liquid .lab-parameters { padding: clamp(18px,2vw,25px); }
+.lab-page.liquid .parameter-group { margin-top: 22px; }
+.lab-page.liquid .parameter-group h3 {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  margin-bottom: 13px;
+}
+.lab-page.liquid .field { margin-bottom: 13px; }
+.lab-page.liquid .field label, .lab-page.liquid .switchrow {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.lab-page.liquid .field output {
+  font-size: 14px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.lab-page.liquid .field input[type=range] {
+  margin: 4px 0 0;
+  height: 28px;
+  background-size: 100% 7px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.lab-page.liquid .field input[type=range]::-webkit-slider-thumb {
+  border-color: #244e4626;
+  box-shadow: 0 1px 4px #143f332e;
+}
+.lab-page.liquid .field input[type=range]::-moz-range-thumb {
+  border-color: #244e4626;
+  box-shadow: 0 1px 4px #143f332e;
+}
+.lab-page.liquid .road-group {
+  border-color: var(--control-line);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.lab-page.liquid .switchrow {
+  padding: 9px 0;
+  min-height: 42px;
+  border-bottom-color: var(--control-line);
+  cursor: pointer;
+}
+.lab-page.liquid .switchrow input { margin: 0; }
+.lab-page.liquid .actions { margin-top: 22px; gap: 10px; }
+.lab-page.liquid .actions button { min-height: 49px; font-size: 14px; padding: 11px 16px; }
+.lab-page.liquid #calculate { flex: 1 1 auto; min-width: 0; }
+body.lab-page.liquid[data-accent] #calculate {
+  background: var(--accent);
+  box-shadow: 0 3px 10px color-mix(in srgb,var(--accent) 23%,transparent), inset 0 1px 0 #ffffff30;
+  border: 1px solid color-mix(in srgb,var(--accent) 85%,#000);
+  color: #fff;
+}
+.lab-page.liquid #reset {
+  background: var(--surface-secondary);
+  box-shadow: none;
+  border-color: var(--control-line);
+}
+
+.lab-page.liquid .result { grid-template-columns: minmax(0,1fr) auto; gap: 18px; align-items: center; }
+.lab-page.liquid .result-heading { font-size: 13px; font-weight: 650; color: var(--muted); margin: 0 0 7px; }
+.lab-page.liquid #status { font-size: clamp(20px,2.1vw,25px); font-weight: 720; letter-spacing: -.035em; }
+.lab-page.liquid #detail { font-size: 13px; line-height: 1.5; margin: 8px 0 14px; }
+.lab-page.liquid .result-value { min-width: 112px; }
+.lab-page.liquid .dial { width: 108px; height: 108px; }
+.lab-page.liquid .dial::before { inset: 7px; background: #f6faf8; }
+.lab-page.liquid.dark .dial::before { background: #243834; }
+.lab-page.liquid .dial span { font-size: 25px; font-weight: 750; letter-spacing: -.055em; }
+.lab-page.liquid .track { height: 6px; background: var(--surface-secondary); }
+.lab-page.liquid .result-value small { font-size: 11px; line-height: 1.4; max-width: 128px; }
+.lab-page.liquid .lab-footer {
+  border-color: var(--control-line);
+  margin-top: 22px;
+  padding: 16px 0 22px;
+}
+.lab-page.liquid .lab-footer p { font-size: 12px; line-height: 1.55; }
+
+.lab-page.liquid #appearance-dialog {
+  border-radius: 24px;
+  background: #f6faf8;
+  border: 1px solid var(--glass-edge);
+}
+.lab-page.liquid.dark #appearance-dialog { background: #263b37; }
+.lab-page.liquid #appearance-dialog .appearance-options button {
+  box-shadow: none;
+  border: 1px solid var(--control-line);
+  background: var(--surface-secondary);
+}
+.lab-page.liquid #appearance-dialog .appearance-options [aria-pressed=true] {
+  background: color-mix(in srgb,var(--green) 15%,var(--card));
+}
+.lab-page.liquid.custom-theme .card { border-radius: var(--custom-radius); }
+body.lab-page.liquid.custom-theme[data-accent] #calculate {
+  background: var(--custom-accent);
+  color: var(--custom-ink);
+  border-color: var(--custom-accent);
+}
+
+@media (max-width: 950px) {
+  .lab-page.liquid main { padding-inline: 24px; }
+  .lab-page.liquid .lab-workspace { gap: 14px; grid-template-columns: minmax(0,1.2fr) minmax(300px,1fr); }
+  .lab-page.liquid .actions button { padding-inline: 12px; }
+  .lab-page.liquid .scene { height: 340px; }
+}
+@media (max-width: 760px) {
+  .lab-page.liquid main { padding: 14px 16px 0; }
+  .lab-page.liquid .lab-header { min-height: 58px; top: 8px; padding: 9px 12px; }
+  .lab-page.liquid .lab-intro { margin: 27px 0 18px; }
+  .lab-page.liquid .lab-intro h1 { font-size: clamp(28px,6.6vw,36px); }
+  .lab-page.liquid .lab-intro p { font-size: 14px; }
+  .lab-page.liquid .lab-workspace { display: flex; flex-direction: column; gap: 14px; }
+  .lab-page.liquid .lab-visual { display: contents; }
+  .lab-page.liquid .scene-card, .lab-page.liquid .lab-parameters, .lab-page.liquid .result { width: 100%; }
+  .lab-page.liquid .scene-card { order: 0; }
+  .lab-page.liquid .lab-parameters { order: 1; }
+  .lab-page.liquid .result { order: 2; }
+  .lab-page.liquid .card { padding: 16px; border-radius: 22px; }
+  .lab-page.liquid .scene { height: clamp(270px,76vw,370px); }
+  .lab-page.liquid .scene-world { --model-size: .76; }
+  .lab-page.liquid .lab-section-head h2, .lab-page.liquid .lab-parameters h2 { font-size: 19px; }
+  .lab-page.liquid .field label, .lab-page.liquid .switchrow { font-size: 15px; }
+  .lab-page.liquid .switchrow { min-height: 45px; }
+  .lab-page.liquid .actions button { min-height: 50px; }
+  .lab-page.liquid .result { justify-items: stretch; grid-template-columns: minmax(0,1fr) auto; gap: 12px; }
+  .lab-page.liquid .result-value { min-width: 88px; justify-items: center; }
+  .lab-page.liquid .result-value small { max-width: 94px; text-align: center; }
+  .lab-page.liquid .dial { width: 88px; height: 88px; }
+  .lab-page.liquid .dial span { font-size: 22px; }
+}
+@media (max-width: 400px) {
+  .lab-page.liquid main { padding-inline: 12px; }
+  .lab-page.liquid .scene-world { --model-size: .65; }
+  .lab-page.liquid .scene-controls { flex-wrap: wrap; }
+  .lab-page.liquid .scene-meta { flex: 1 1 125px; }
+  .lab-page.liquid .brand b { font-size: 18px; }
+  .lab-page.liquid #theme { padding-inline: 12px; }
+  .lab-page.liquid #theme-label { display: inline; }
+  .lab-page.liquid .logo { height: 36px; width: 36px; flex-basis: 36px; }
+}
+@media (max-width: 350px) {
+  .lab-page.liquid #theme-label { display: none; }
+  .lab-page.liquid .scene-world { --model-size: .58; }
+  .lab-page.liquid .result { grid-template-columns: 1fr; }
+  .lab-page.liquid .result-value { justify-items: start; }
+  .lab-page.liquid .result-value small { max-width: none; text-align: left; }
+  .lab-page.liquid .actions { flex-wrap: wrap; }
+  .lab-page.liquid .actions button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.lab-page.liquid { --card: #f7faf8; --glass-edge: #d7e3dd; background: #eaf1ee; }
+  body.lab-page.liquid.dark { --card: #243733; --glass-edge: #425750; background: #152724; }
+  .lab-page.liquid .lab-header, .lab-page.liquid .card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
