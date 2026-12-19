@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="minimal-lab.css?v=2">
   <link rel="stylesheet" href="traffic.css?v=4">
   <link rel="stylesheet" href="spring-buttons.css?v=2">
-  <link rel="stylesheet" href="refined.css?v=1">
+  <link rel="stylesheet" href="refined.css?v=2">
 </head>
 <body class="lab-page liquid" data-accent="green">
   <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -80,7 +80,27 @@
     </div>
     <footer class="lab-footer">
       <p>Образовательный проект. Оценка тяжести при ДТП, не вероятности возникновения ДТП. Не использовать для решений о безопасности движения.</p>
-      <button id="appearance-trigger" type="button" aria-label="Машинка"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V10l3-6h14l3 6v6H3Zm0-6h20M6 16v3m14-3v3M6 13h3m8 0h3"/></svg></button>
+      <button id="appearance-trigger" type="button" aria-label="Машинка" aria-haspopup="dialog">
+        <svg class="glass-car" width="64" height="48" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass-car-body" x1="13" y1="8" x2="46" y2="43" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff" stop-opacity=".92"/><stop offset=".39" stop-color="currentColor" stop-opacity=".12"/><stop offset=".78" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".77"/>
+            </linearGradient>
+            <linearGradient id="glass-car-edge" x1="15" y1="7" x2="48" y2="42" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff"/><stop offset=".5" stop-color="currentColor" stop-opacity=".65"/><stop offset="1" stop-color="currentColor" stop-opacity=".95"/>
+            </linearGradient>
+            <linearGradient id="glass-car-window" x1="25" y1="11" x2="37" y2="23" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="currentColor" stop-opacity=".26"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 34v5a4 4 0 0 0 8 0v-4m24 0v4a4 4 0 0 0 8 0v-5" fill="currentColor" fill-opacity=".29" stroke="url(#glass-car-edge)" stroke-width="1.1"/>
+          <path d="M9 29c0-4 2-7 6-9l4-9a7 7 0 0 1 6-4h14a7 7 0 0 1 6 4l4 9c4 2 6 5 6 9v5a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5Z" fill="url(#glass-car-body)" stroke="url(#glass-car-edge)" stroke-width="1.4"/>
+          <path d="m19 21 4-9c.4-.8 1.5-1.6 3-1.6h12c1.5 0 2.6.8 3 1.6l4 9H19Z" fill="url(#glass-car-window)" stroke="url(#glass-car-edge)" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M14 25c1.4-1.2 4.5-1.1 9 0l-1 4h-8a2 2 0 0 1 0-4Zm36 0c-1.4-1.2-4.5-1.1-9 0l1 4h8a2 2 0 0 0 0-4Z" fill="#fff" fill-opacity=".92"/>
+          <path d="M26 31h12M16 35h32" stroke="currentColor" stroke-opacity=".46" stroke-linecap="round" stroke-width="1.3"/>
+          <path d="M12 28c0-3 2-5 5-6l4-10c.7-1.8 2.4-3 4-3h12" stroke="#fff" stroke-opacity=".86" stroke-linecap="round" stroke-width="1.6"/>
+        </svg>
+      </button>
     </footer>
     <dialog id="appearance-dialog" aria-labelledby="appearance-title"><h2 id="appearance-title">Оформление</h2><div class="appearance-options"><button type="button" data-appearance="classic" aria-pressed="false">Classic</button><button type="button" data-appearance="liquid" aria-pressed="true">Liquid Glass</button><button type="button" data-appearance="minimal" aria-pressed="false">Minimal</button><button type="button" data-appearance="aurora" aria-pressed="false">Aurora</button><button type="button" data-appearance="mono" aria-pressed="false">Monochrome</button></div><h3>Акцентный цвет</h3><div class="accent-options" role="group" aria-label="Акцентный цвет"><button type="button" data-accent="green" style="background-color:#087d59" aria-label="Зелёный" aria-pressed="true"></button><button type="button" data-accent="blue" style="background-color:#1261c4" aria-label="Синий" aria-pressed="false"></button><button type="button" data-accent="purple" style="background-color:#7541b9" aria-label="Фиолетовый" aria-pressed="false"></button><button type="button" data-accent="pink" style="background-color:#b83276" aria-label="Розовый" aria-pressed="false"></button><button type="button" data-accent="orange" style="background-color:#a94e12" aria-label="Оранжевый" aria-pressed="false"></button><button type="button" data-accent="teal" style="background-color:#087a83" aria-label="Бирюзовый" aria-pressed="false"></button><button type="button" data-accent="graphite" style="background-color:#46515f" aria-label="Графитовый" aria-pressed="false"></button></div><h3>Своя тема</h3><div class="custom-controls"><label>Собственная тема<input id="custom-enabled" type="checkbox"></label><label>Акцент<input id="custom-color" type="color" value="#1261c4"></label><label>Фон<input id="custom-bg" type="color" value="#dcebf7"></label><label>Скругление<input id="custom-radius" type="range" min="0" max="40" value="28"></label></div><form method="dialog"><button type="submit">Готово</button></form></dialog>
   </main>

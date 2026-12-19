@@ -294,3 +294,38 @@ body.lab-page.liquid.custom-theme[data-accent] #calculate {
   body.lab-page.liquid.dark { --card: #243733; --glass-edge: #425750; background: #152724; }
   .lab-page.liquid .lab-header, .lab-page.liquid .card { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* Glass automobile: the existing five-tap appearance trigger. */
+.lab-page .lab-footer {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.lab-page .lab-footer #appearance-trigger {
+  width: 78px;
+  height: 56px;
+  margin: 0;
+  padding: 4px 7px;
+  flex: none;
+  color: var(--green);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+.lab-page .lab-footer #appearance-trigger .glass-car {
+  display: block;
+  width: 64px;
+  height: 48px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px color-mix(in srgb,var(--green) 26%,transparent));
+  pointer-events: none;
+}
+.lab-page .lab-footer #appearance-trigger:hover .glass-car {
+  filter: drop-shadow(0 3px 7px color-mix(in srgb,var(--green) 43%,transparent));
+}
+@media (prefers-contrast: more) {
+  .lab-page .lab-footer #appearance-trigger .glass-car { filter: none; }
+}
